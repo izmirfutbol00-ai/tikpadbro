@@ -1,0 +1,17 @@
+name: IPA
+on: [push, workflow_dispatch]
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derle
+        run: |
+          mkdir -p Payload/TikPad.app
+          xcrun -sdk iphoneos swiftc -target arm64-apple-ios13.0 main.swift -o Payload/TikPad.app/TikPad
+          cp Info.plist Payload/TikPad.app/
+          zip -r TikPad.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TikPad-ipa
+          path: TikPad.ipa
